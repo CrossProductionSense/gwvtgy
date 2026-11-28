@@ -1,0 +1,23 @@
+pymonocypher (4.0.3.7-0) unstable; urgency=medium
+
+  * Fixed security issue in `argon2i_32()`: missing salt length check.
+    Salts shorter than 8 bytes, including empty salts, were accepted and
+    produced non-conforming Argon2i hashes.  They now raise `ValueError`,
+    as required by Monocypher and RFC 9106.  Hashes stored with short salts
+    can no longer be computed and must be regenerated with a longer salt.
+    Thank you to @rix4uni who reported this issue.
+  * Updated pypa/gh-action-pypi-publish to v1.14.3 (GHSA-5xjx-3w67-w9x9)
+    and cibuildwheel to 4.4.0.
+
+ -- Jetperch LLC <joulescope-dev@jetperch.com>  Mon, 14 Dec 2026 16:00:00 +0000
+
+pymonocypher (4.0.3.6-0) unstable; urgency=medium
+
+  * Added build-backend to pyproject.toml.
+  * Fixed security vulnerability in `argon2i_32()`: work area size overflow
+    on platforms with a 32-bit `size_t`.  `nb_blocks >= 2**22` wrapped the
+    allocation size and caused a heap buffer overflow.  It now raises
+    `MemoryError`.  64-bit builds were not affected.
+    Thank you to @gistrec who reported this issue.
+
+ -- Jetperch LLC <joulescope-dev@jetperch.com>  Mon, 30 Nov 2026 16:00:00 +0000
